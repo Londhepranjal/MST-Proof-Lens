@@ -24,6 +24,7 @@ class Settings:
     openai_model: str
     max_file_size_bytes: int
     allowed_origins: list[str]
+    allowed_origin_regex: str | None = None
     enable_convnext: bool = True
     convnext_model: str = "mmanikanta/ConvNeXT_AI_image_detector"
     enable_segformer: bool = True
@@ -49,12 +50,14 @@ def get_settings() -> Settings:
     max_mb = int(os.getenv("MAX_FILE_SIZE_MB", "10"))
     raw_origins = os.getenv("ALLOWED_ORIGINS", "http://localhost:3000")
     origins = [origin.strip() for origin in raw_origins.split(",") if origin.strip()]
+    origin_regex = os.getenv("ALLOWED_ORIGIN_REGEX", "").strip() or None
     threshold = float(os.getenv("SEGFORMER_THRESHOLD", "0.58"))
     return Settings(
         openai_api_key=os.getenv("OPENAI_API_KEY", "").strip(),
         openai_model=os.getenv("OPENAI_MODEL", "gpt-4o").strip() or "gpt-4o",
         max_file_size_bytes=max_mb * 1024 * 1024,
         allowed_origins=origins or ["http://localhost:3000"],
+        allowed_origin_regex=origin_regex,
         enable_convnext=_parse_bool(os.getenv("ENABLE_CONVNEXT"), default=True),
         convnext_model=os.getenv("CONVNEXT_MODEL", "mmanikanta/ConvNeXT_AI_image_detector").strip()
         or "mmanikanta/ConvNeXT_AI_image_detector",
