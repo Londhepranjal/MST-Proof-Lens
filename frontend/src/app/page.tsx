@@ -68,7 +68,7 @@ export default function HomePage() {
   return (
     <main className="page-shell">
       <header className="hero">
-        <h1>AI Image Detector</h1>
+        <h1>MST ProofLens</h1>
       </header>
 
       {error && (

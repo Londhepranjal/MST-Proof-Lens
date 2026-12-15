@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "AI Image Detector",
+  title: "MST ProofLens",
   description: "Upload an image and analyze whether it is AI-generated using OpenAI Vision.",
 };
 
