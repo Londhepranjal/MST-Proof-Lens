@@ -1,0 +1,27 @@
+
+[notice] A new release of pip is available: 23.0.1 -> 26.3.1
+[notice] To update, run: python.exe -m pip install --upgrade pip# Python / Analysis
+analysis/.venv/
+analysis/__pycache__/
+analysis/**/__pycache__/
+analysis/.pytest_cache/
+analysis/.env
+analysis/models/*
+!analysis/models/.gitkeep
+analysis/dataset/real/*
+!analysis/dataset/real/.gitkeep
+analysis/dataset/ai/*
+!analysis/dataset/ai/.gitkeep
+analysis/dataset/masks/*
+!analysis/dataset/masks/.gitkeep
+
+# Next.js / Frontend
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/.env.local
+frontend/next-env.d.ts
+
+# OS / IDE
+.DS_Store
+Thumbs.db
