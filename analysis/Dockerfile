@@ -6,9 +6,12 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
-# Install CPU-only PyTorch wheels first so requirements.txt avoids multi-GB CUDA downloads.
-RUN pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu \
-    "torch>=2.2.0" "torchvision>=0.17.0"
+# Upgrade pip and install CPU-only PyTorch wheels using PyPI for shared deps like flit_core/typing-extensions.
+RUN python -m pip install --no-cache-dir --upgrade pip \
+    && pip install --no-cache-dir \
+        --index-url https://pypi.org/simple \
+        --extra-index-url https://download.pytorch.org/whl/cpu \
+        "torch==2.6.0+cpu" "torchvision==0.21.0+cpu"
 
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
