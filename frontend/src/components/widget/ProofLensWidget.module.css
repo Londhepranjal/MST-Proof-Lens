@@ -153,13 +153,7 @@
   transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.paperStage:hover .paperDeckBack1 {
-  transform: translateZ(-14px) rotateZ(-0.7deg) translateY(2px);
-}
-
-.paperStage:hover .paperDeckBack2 {
-  transform: translateZ(-28px) rotateZ(0.95deg) translateY(4px);
-}
+/* Steady paper card without hover movement */
 
 /* Active Front Paper Sheet */
 .paperSheet {
@@ -171,23 +165,6 @@
   transform-origin: center top;
   animation: pageTurnIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
   overflow: hidden;
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
-}
-
-.paperStage:hover .paperSheet {
-  transform: translateY(-2px) rotateX(0.6deg);
-}
-
-/* Subtle paper grain & top binding edge */
-.paperSheet::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 4px;
-  background: linear-gradient(90deg, var(--pl-accent) 0%, var(--pl-real) 50%, var(--pl-border) 100%);
-  opacity: 0.85;
 }
 
 @keyframes pageTurnIn {
@@ -681,21 +658,9 @@
   display: flex;
   flex-direction: column;
   gap: 0.9rem;
-  max-height: 520px;
-  overflow-y: auto;
-  overflow-x: hidden;
-  padding-right: 0.35rem;
+  overflow: visible;
   word-break: break-word;
   overflow-wrap: anywhere;
-}
-
-.widgetRightColumn::-webkit-scrollbar {
-  width: 5px;
-}
-
-.widgetRightColumn::-webkit-scrollbar-thumb {
-  background: #d5d0c3;
-  border-radius: 999px;
 }
 
 .sampleGrid {

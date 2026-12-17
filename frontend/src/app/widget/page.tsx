@@ -24,7 +24,7 @@ function WidgetPageContent() {
             background: transparent !important;
             min-height: 0 !important;
             height: auto !important;
-            overflow-x: hidden;
+            overflow: hidden !important;
           }
         `}</style>
         <main

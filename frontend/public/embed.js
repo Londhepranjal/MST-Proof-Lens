@@ -25,7 +25,9 @@
   iframe.style.borderRadius = "16px";
   iframe.style.display = "block";
   iframe.style.background = "transparent";
+  iframe.style.overflow = "hidden";
   iframe.style.transition = "height 0.25s ease";
+  iframe.scrolling = "no";
   iframe.setAttribute("allow", "clipboard-write");
 
   container.innerHTML = "";
@@ -37,7 +39,7 @@
     }
 
     if (event.data.type === "proof-lens:resize" && typeof event.data.height === "number") {
-      iframe.style.height = Math.max(320, event.data.height + 8) + "px";
+      iframe.style.height = Math.max(320, event.data.height + 16) + "px";
     }
 
     if (event.data.type === "proof-lens:result") {
