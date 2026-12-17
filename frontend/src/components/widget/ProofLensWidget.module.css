@@ -658,9 +658,21 @@
   display: flex;
   flex-direction: column;
   gap: 0.9rem;
-  overflow: visible;
+  max-height: 380px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 0.4rem;
   word-break: break-word;
   overflow-wrap: anywhere;
+}
+
+.widgetRightColumn::-webkit-scrollbar {
+  width: 5px;
+}
+
+.widgetRightColumn::-webkit-scrollbar-thumb {
+  background: #d5d0c3;
+  border-radius: 999px;
 }
 
 .sampleGrid {
