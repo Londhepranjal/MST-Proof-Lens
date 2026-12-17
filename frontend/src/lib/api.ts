@@ -1,7 +1,7 @@
+import { APP_CONFIG } from "@/lib/config";
 import type { AnalysisResponse, HealthResponse } from "@/types/analysis";
 
-const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") || "http://localhost:8000";
+const API_BASE_URL = APP_CONFIG.apiBaseUrl;
 
 export async function checkBackendHealth(): Promise<HealthResponse | null> {
   try {
