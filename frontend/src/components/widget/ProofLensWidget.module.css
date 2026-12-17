@@ -23,7 +23,7 @@
   width: 100%;
   max-width: 560px;
   margin: 0 auto;
-  padding: 1rem;
+  padding: 0.25rem;
   perspective: 1400px;
   -webkit-font-smoothing: antialiased;
 }

@@ -3,85 +3,152 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Acme Claims Portal — Document Verification</title>
+  <title>Proof Lens BY MST — Demo Site</title>
   <style>
     * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #f3f4f6;
-      color: #111827;
-    }
-    .topbar {
-      background: #111827;
       color: #ffffff;
-      padding: 1rem 2rem;
+      min-height: 100vh;
+      background-color: #080809;
+      background-image:
+        radial-gradient(circle at 82% 38%, rgba(210, 28, 18, 0.72) 0%, rgba(120, 12, 8, 0.35) 38%, transparent 70%),
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.025) 0px,
+          rgba(255, 255, 255, 0.025) 1px,
+          transparent 1px,
+          transparent 18px
+        );
+    }
+
+    .nav-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.25rem 1.5rem 0.5rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
     }
-    .topbar h1 {
-      margin: 0;
-      font-size: 1.05rem;
+
+    .logo-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.5rem 0.9rem;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 8px;
+      background: rgba(18, 18, 20, 0.75);
+      backdrop-filter: blur(10px);
+    }
+
+    .logo-title {
+      font-size: 0.92rem;
+      font-weight: 600;
+      line-height: 1.1;
+    }
+
+    .logo-sub {
+      font-size: 0.62rem;
+      letter-spacing: 0.12em;
+      color: #a1a1aa;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      padding: 0.45rem 0.6rem 0.45rem 1.25rem;
+      background: rgba(14, 14, 16, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 8px;
+      backdrop-filter: blur(12px);
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: #d4d4d8;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: #ffffff;
+    }
+
+    .btn-white {
+      background: #ffffff;
+      color: #111113 !important;
+      padding: 0.5rem 0.9rem;
+      border-radius: 6px;
+      font-weight: 600 !important;
+    }
+
+    .btn-dark {
+      background: #1c1c20;
+      color: #ffffff !important;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 0.5rem 0.9rem;
+      border-radius: 6px;
+    }
+
+    .hero-eyebrow {
+      text-align: center;
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #e0523c;
+      margin: 0.75rem 0 1.25rem;
       font-weight: 600;
     }
-    .topbar span {
-      font-size: 0.8rem;
-      color: #9ca3af;
+
+    .widget-stage {
+      max-width: 980px;
+      margin: 0 auto 3rem;
+      padding: 0 1rem;
     }
-    .container {
-      max-width: 1180px;
-      margin: 2rem auto;
-      padding: 0 1.25rem;
-    }
-    .portal-card {
-      background: #ffffff;
-      border: 1px solid #e5e7eb;
-      border-radius: 6px;
-      padding: 1.5rem;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
-    }
-    .portal-header {
-      margin-bottom: 1.25rem;
-      padding-bottom: 1rem;
-      border-bottom: 1px solid #e5e7eb;
-    }
-    .portal-header h2 {
-      margin: 0 0 0.25rem;
-      font-size: 1.25rem;
-    }
-    .portal-header p {
-      margin: 0;
-      font-size: 0.88rem;
-      color: #6b7280;
-    }
-    /* Rectangular Widget Frame */
-    .widget-rectangle {
-      width: 100%;
-      border: 1px solid #d1d5db;
-      border-radius: 4px;
+
+    .widget-card {
       background: #f6f5ef;
-      padding: 1rem;
+      border-radius: 16px;
+      padding: 1.25rem;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <h1>Acme Claims &amp; KYC Portal</h1>
-    <span>External Partner Site (Mock)</span>
+  <header class="nav-wrap">
+    <div class="logo-box">
+      <span style="font-size: 1.1rem;">⌖</span>
+      <div>
+        <div class="logo-title">Proof Lens</div>
+        <div class="logo-sub">BY MST</div>
+      </div>
+    </div>
+
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#problem">Problem</a>
+      <a href="#tamper">Tamper Test</a>
+      <a href="#features">Features</a>
+      <a href="#how">How It Works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="#demo" class="btn-white">Launch Demo</a>
+      <a href="#pilot" class="btn-dark">Request Pilot</a>
+    </nav>
   </header>
 
-  <main class="container">
-    <section class="portal-card">
-      <div class="portal-header">
-        <h2>Step 2: Supporting Document Verification</h2>
-        <p>Please verify your uploaded document below before submitting your claim.</p>
-      </div>
+  <p class="hero-eyebrow">TEST OUR APPLICATION</p>
 
-      <div class="widget-rectangle">
-        <div id="proof-lens-widget"></div>
-      </div>
-    </section>
+  <main class="widget-stage">
+    <div class="widget-card">
+      <div id="proof-lens-widget"></div>
+    </div>
   </main>
 
   <script src="/embed.js" data-target="#proof-lens-widget" async></script>

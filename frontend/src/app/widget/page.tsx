@@ -18,18 +18,27 @@ function WidgetPageContent() {
 
   if (isEmbed) {
     return (
-      <main
-        style={{
-          minHeight: "100vh",
-          display: "flex",
-          alignItems: "flex-start",
-          justifyContent: "center",
-          padding: "0.5rem",
-          background: "transparent",
-        }}
-      >
-        <ProofLensWidget />
-      </main>
+      <>
+        <style>{`
+          html, body {
+            background: transparent !important;
+            min-height: 0 !important;
+            height: auto !important;
+            overflow-x: hidden;
+          }
+        `}</style>
+        <main
+          style={{
+            display: "flex",
+            alignItems: "flex-start",
+            justifyContent: "center",
+            padding: 0,
+            background: "transparent",
+          }}
+        >
+          <ProofLensWidget />
+        </main>
+      </>
     );
   }
 

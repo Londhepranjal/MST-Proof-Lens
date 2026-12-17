@@ -18,8 +18,9 @@
   iframe.src = origin + "/widget?embed=1";
   iframe.title = "MST ProofLens Document Verification";
   iframe.style.width = "100%";
-  iframe.style.maxWidth = "580px";
-  iframe.style.height = "580px";
+  iframe.style.maxWidth = "960px";
+  iframe.style.margin = "0 auto";
+  iframe.style.height = "420px";
   iframe.style.border = "0";
   iframe.style.borderRadius = "16px";
   iframe.style.display = "block";
@@ -36,7 +37,7 @@
     }
 
     if (event.data.type === "proof-lens:resize" && typeof event.data.height === "number") {
-      iframe.style.height = Math.max(460, event.data.height + 16) + "px";
+      iframe.style.height = Math.max(320, event.data.height + 8) + "px";
     }
 
     if (event.data.type === "proof-lens:result") {
