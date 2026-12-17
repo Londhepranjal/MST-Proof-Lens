@@ -125,7 +125,7 @@
   position: relative;
   transform-style: preserve-3d;
   min-height: 450px;
-  padding-bottom: 14px;
+  padding-bottom: 0;
 }
 
 /* Background stacked paper layers for realistic depth */

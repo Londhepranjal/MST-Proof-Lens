@@ -106,9 +106,6 @@ export function ProofLensWidget() {
       )}
 
       <div className={styles.paperStage} style={{ minHeight: "auto" }}>
-        <div className={styles.paperDeckBack2} aria-hidden="true" />
-        <div className={styles.paperDeckBack1} aria-hidden="true" />
-
         <div className={styles.paperSheet} style={{ padding: "1.25rem" }}>
           <div className={styles.widgetGrid}>
             {/* Compact Uploader (no sample gallery) */}
