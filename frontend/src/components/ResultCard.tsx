@@ -46,7 +46,7 @@ export function ResultCard({ result, isLoading }: ResultCardProps) {
     return (
       <section className="card">
         <div className="card-header">
-          <h2>2. Detection Result</h2>
+          <h2>Detection Result</h2>
         </div>
         <div className="loading-state">
           <div className="spinner" aria-hidden="true" />
@@ -60,7 +60,7 @@ export function ResultCard({ result, isLoading }: ResultCardProps) {
     return (
       <section className="card">
         <div className="card-header">
-          <h2>2. Detection Result</h2>
+          <h2>Detection Result</h2>
         </div>
         <p className="empty-state">
           Upload an image and click <strong>Analyze Image</strong> to see whether it is
@@ -75,7 +75,7 @@ export function ResultCard({ result, isLoading }: ResultCardProps) {
   return (
     <section className={`card ${getCardAccentClass(result.verdict)}`}>
       <div className="card-header">
-        <h2>2. Detection Result</h2>
+        <h2>Detection Result</h2>
       </div>
 
       <div className="verdict-row">
