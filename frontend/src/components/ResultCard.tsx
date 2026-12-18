@@ -1,6 +1,10 @@
 import React from "react";
 import type { AnalysisResponse, VerdictType } from "@/types/analysis";
 
+const VERIFY_TOKEN_BASE_URL =
+  "https://mstscan.com/token/0x74b20Bf37041e45702B4C8734497584f0794bE7A/instance";
+const FALLBACK_VERIFY_URL = "https://mstscan.com/";
+
 interface ResultCardProps {
   result: AnalysisResponse | null;
   isLoading: boolean;
@@ -30,15 +34,6 @@ function getCardAccentClass(verdict: VerdictType): string {
     default:
       return "card-uncertain";
   }
-}
-
-function formatShortClue(clue: string): string {
-  const cleaned = clue.replace(/^[A-H]\.\s*[^:]+:\s*/i, "").trim();
-  const firstSentence = cleaned.split(/(?<=[.!?])\s+/)[0] || cleaned;
-  if (firstSentence.length <= 95) {
-    return firstSentence;
-  }
-  return `${firstSentence.slice(0, 92).trimEnd()}...`;
 }
 
 export function ResultCard({ result, isLoading }: ResultCardProps) {
@@ -71,6 +66,11 @@ export function ResultCard({ result, isLoading }: ResultCardProps) {
   }
 
   const confidencePercent = Math.round(result.confidence * 100);
+  const verifyUrl =
+    result.blockchain?.verify_url ||
+    (result.blockchain?.token_id
+      ? `${VERIFY_TOKEN_BASE_URL}/${encodeURIComponent(result.blockchain.token_id)}`
+      : FALLBACK_VERIFY_URL);
 
   return (
     <section className={`card ${getCardAccentClass(result.verdict)}`}>
@@ -91,8 +91,6 @@ export function ResultCard({ result, isLoading }: ResultCardProps) {
           style={{ width: `${confidencePercent}%` }}
         />
       </div>
-
-      <p className="summary-text">{result.summary}</p>
 
       {result.score_breakdown && result.score_breakdown.components.length > 0 && (
         <div className="score-breakdown">
@@ -120,13 +118,12 @@ export function ResultCard({ result, isLoading }: ResultCardProps) {
                   {aiPct !== null && (
                     <div className="confidence-track score-mini-track">
                       <div
-                        className={`confidence-fill ${
-                          aiPct >= 55
+                        className={`confidence-fill ${aiPct >= 55
                             ? "badge-ai"
                             : aiPct <= 45
-                            ? "badge-real"
-                            : "badge-uncertain"
-                        }`}
+                              ? "badge-real"
+                              : "badge-uncertain"
+                          }`}
                         style={{ width: `${aiPct}%` }}
                       />
                     </div>
@@ -148,16 +145,61 @@ export function ResultCard({ result, isLoading }: ResultCardProps) {
         </div>
       )}
 
-      {result.visual_clues.length > 0 && (
-        <div className="clues-block">
-          <h3>Observed Visual Clues</h3>
-          <ul className="clues-list">
-            {result.visual_clues.slice(0, 4).map((clue, index) => (
-              <li key={index}>{formatShortClue(clue)}</li>
-            ))}
-          </ul>
+      <div className="blockchain-box">
+        <div className="blockchain-header">
+          <h3>On-Chain Proof</h3>
+          {result.blockchain?.token_id ? (
+            <span className="blockchain-token-pill">
+              NFT #{result.blockchain.token_id}
+            </span>
+          ) : result.blockchain ? (
+            <span className="muted blockchain-status-text">
+              {result.blockchain.status.replace("_", " ")}
+            </span>
+          ) : null}
         </div>
-      )}
+
+        {result.blockchain?.image_hash && (
+          <p className="blockchain-hash muted" title={result.blockchain.image_hash}>
+            SHA-256:{" "}
+            <code>
+              {result.blockchain.image_hash.slice(0, 14)}...
+              {result.blockchain.image_hash.slice(-8)}
+            </code>
+          </p>
+        )}
+
+        {result.blockchain?.verdict_label && result.blockchain?.score_band_label && (
+          <p className="blockchain-meta muted">
+            {result.blockchain.verdict_label} &bull; {result.blockchain.score_band_label}
+          </p>
+        )}
+
+        {result.blockchain?.message && (
+          <p className="blockchain-message muted">{result.blockchain.message}</p>
+        )}
+
+        <div className="blockchain-actions">
+          <a
+            href={verifyUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-primary btn-sm verify-btn"
+          >
+            Verify
+          </a>
+          {result.blockchain?.tx_url && (
+            <a
+              href={result.blockchain.tx_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-secondary btn-sm verify-btn"
+            >
+              View Tx
+            </a>
+          )}
+        </div>
+      </div>
     </section>
   );
 }

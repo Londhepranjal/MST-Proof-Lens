@@ -5,6 +5,7 @@ from pydantic import BaseModel, Field
 
 VerdictType = Literal["AI-Generated", "AI Modified", "Likely Real", "Uncertain"]
 LocalModelStatus = Literal["completed", "disabled", "not_configured", "unavailable", "error"]
+BlockchainStatus = Literal["minted", "already_minted", "not_approved", "not_configured", "error"]
 
 
 class VisionVerdict(BaseModel):
@@ -88,6 +89,28 @@ class CombinedScoreReport(BaseModel):
     components: list[ScoreComponent]
 
 
+class BlockchainProofReport(BaseModel):
+    """On-chain ProofLensNFT record or minting status for the analyzed image."""
+
+    status: BlockchainStatus
+    image_hash: str
+    approved: bool
+    token_id: str | None = None
+    contract_address: str | None = None
+    verdict_code: int | None = Field(default=None, ge=0, le=1)
+    verdict_label: str | None = None
+    score_band_code: int | None = Field(default=None, ge=0, le=4)
+    score_band_label: str | None = None
+    openai_level_code: int | None = Field(default=None, ge=0, le=2)
+    convnext_level_code: int | None = Field(default=None, ge=0, le=2)
+    segformer_level_code: int | None = Field(default=None, ge=0, le=2)
+    tx_hash: str | None = None
+    tx_url: str | None = None
+    verify_url: str | None = None
+    image_url: str | None = None
+    message: str | None = None
+
+
 class AnalysisResponse(BaseModel):
     """Full response returned to the Next.js frontend."""
 
@@ -101,4 +124,5 @@ class AnalysisResponse(BaseModel):
     convnext: ConvNeXtReport | None = None
     segformer: SegFormerReport | None = None
     score_breakdown: CombinedScoreReport | None = None
+    blockchain: BlockchainProofReport | None = None
     model_used: str

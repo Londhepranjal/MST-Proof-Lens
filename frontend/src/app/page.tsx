@@ -12,14 +12,12 @@ export default function HomePage() {
     selectedFile,
     previewUrl,
     result,
-    showMask,
     isLoading,
     error,
     setError,
     handleFileSelected,
     handleClear,
     handleAnalyze,
-    toggleMask,
   } = useDocumentAnalysis();
 
   return (
@@ -39,12 +37,10 @@ export default function HomePage() {
           selectedFile={selectedFile}
           previewUrl={previewUrl}
           tamperMaskUrl={result?.segformer?.tamper_mask_data_url}
-          showMask={showMask}
           isLoading={isLoading}
           onFileSelected={handleFileSelected}
           onClear={handleClear}
           onAnalyze={handleAnalyze}
-          onToggleMask={toggleMask}
           onValidationError={setError}
         />
 

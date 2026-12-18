@@ -11,6 +11,13 @@ export type LocalModelStatus =
   | "unavailable"
   | "error";
 
+export type BlockchainStatus =
+  | "minted"
+  | "already_minted"
+  | "not_approved"
+  | "not_configured"
+  | "error";
+
 export interface MetadataReport {
   format: string;
   mime_type: string;
@@ -56,6 +63,26 @@ export interface CombinedScoreReport {
   components: ScoreComponent[];
 }
 
+export interface BlockchainProofReport {
+  status: BlockchainStatus;
+  image_hash: string;
+  approved: boolean;
+  token_id: string | null;
+  contract_address: string | null;
+  verdict_code: number | null;
+  verdict_label: string | null;
+  score_band_code: number | null;
+  score_band_label: string | null;
+  openai_level_code: number | null;
+  convnext_level_code: number | null;
+  segformer_level_code: number | null;
+  tx_hash: string | null;
+  tx_url: string | null;
+  verify_url: string | null;
+  image_url: string | null;
+  message: string | null;
+}
+
 export interface AnalysisResponse {
   filename: string;
   verdict: VerdictType;
@@ -67,6 +94,7 @@ export interface AnalysisResponse {
   convnext?: ConvNeXtReport | null;
   segformer?: SegFormerReport | null;
   score_breakdown?: CombinedScoreReport | null;
+  blockchain?: BlockchainProofReport | null;
   model_used: string;
 }
 

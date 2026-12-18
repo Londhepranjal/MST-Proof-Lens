@@ -3,7 +3,13 @@
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.config import get_settings, is_openai_configured
+from app.blockchain_service import mint_or_get_proof
+from app.config import (
+    get_settings,
+    is_blockchain_configured,
+    is_blockchain_read_configured,
+    is_openai_configured,
+)
 from app.convnext_detector import analyze_with_convnext, is_ml_runtime_available
 from app.metadata_checker import InvalidImageError, inspect_image
 from app.openai_detector import analyze_image_with_openai
@@ -56,6 +62,12 @@ def health_check() -> dict[str, object]:
             "model": current.segformer_model or "builtin/ela-noise-fallback",
             "ready": bool(current.enable_segformer),
         },
+        "blockchain": {
+            "read_configured": is_blockchain_read_configured(current),
+            "mint_configured": is_blockchain_configured(current),
+            "chain_id": current.prooflens_chain_id,
+            "contract": current.prooflens_contract or None,
+        },
     }
 
 
@@ -96,6 +108,12 @@ async def analyze_image(file: UploadFile = File(...)) -> AnalysisResponse:
         convnext_report,
         segformer_report,
     )
+    blockchain_report = mint_or_get_proof(
+        image_bytes=image_bytes,
+        is_ai=final_is_ai,
+        breakdown=breakdown,
+        settings=current,
+    )
 
     return AnalysisResponse(
         filename=file.filename or "uploaded-image",
@@ -108,5 +126,6 @@ async def analyze_image(file: UploadFile = File(...)) -> AnalysisResponse:
         convnext=convnext_report,
         segformer=segformer_report,
         score_breakdown=breakdown,
+        blockchain=blockchain_report,
         model_used=" + ".join(breakdown.models_used) if breakdown.models_used else current.openai_model,
     )

@@ -6,11 +6,18 @@ from unittest.mock import patch
 from fastapi.testclient import TestClient
 from PIL import Image, PngImagePlugin
 
-from app.config import Settings, is_openai_configured
+from app.blockchain_service import encode_onchain_codes, hash_image, mint_or_get_proof
+from app.config import Settings, is_openai_configured, is_valid_private_key
 from app.convnext_detector import _extract_ai_real_probs, build_inference_views
 from app.main import app
 from app.metadata_checker import InvalidImageError, inspect_image
-from app.schemas import ConvNeXtReport, SegFormerReport, VisionVerdict
+from app.schemas import (
+    CombinedScoreReport,
+    ConvNeXtReport,
+    ScoreComponent,
+    SegFormerReport,
+    VisionVerdict,
+)
 from app.score_combiner import combine_model_scores
 from pathlib import Path
 from app.segformer_detector import analyze_with_segformer, build_mask_overlay_data_url
@@ -406,3 +413,86 @@ def test_combine_model_scores_favors_real_when_combined_below_half() -> None:
     assert verdict == "Likely Real"
     assert is_ai is False
     assert confidence == breakdown.combined_real_probability
+
+
+def test_blockchain_encode_onchain_codes() -> None:
+    breakdown = CombinedScoreReport(
+        combined_ai_probability=0.52,  # 52% -> band 2 (40-60%)
+        combined_real_probability=0.48,
+        models_used=["OpenAI Vision", "ConvNeXt", "SegFormer"],
+        components=[
+            ScoreComponent(name="OpenAI Vision", status="completed", ai_probability=0.20, weight=0.35),
+            ScoreComponent(name="ConvNeXt", status="completed", ai_probability=0.50, weight=0.35),
+            ScoreComponent(name="SegFormer", status="completed", ai_probability=0.80, weight=0.30),
+        ],
+    )
+    codes = encode_onchain_codes(is_ai=True, breakdown=breakdown)
+    assert codes["verdict_code"] == 1
+    assert codes["score_band_code"] == 2
+    assert codes["openai_level_code"] == 0
+    assert codes["convnext_level_code"] == 1
+    assert codes["segformer_level_code"] == 2
+
+
+def test_blockchain_mint_or_get_proof_non_approved_and_unconfigured() -> None:
+    raw = _create_png_bytes()
+    breakdown = CombinedScoreReport(
+        combined_ai_probability=0.15,
+        combined_real_probability=0.85,
+        models_used=["OpenAI Vision"],
+        components=[
+            ScoreComponent(name="OpenAI Vision", status="completed", ai_probability=0.15, weight=1.0),
+        ],
+    )
+    settings = Settings(
+        openai_api_key="sk-test",
+        openai_model="gpt-4o",
+        max_file_size_bytes=10 * 1024 * 1024,
+        allowed_origins=["http://localhost:3000"],
+    )
+    report = mint_or_get_proof(raw, is_ai=False, breakdown=breakdown, settings=settings)
+    assert report.image_hash == hash_image(raw)
+    assert report.image_hash.startswith("0x") and len(report.image_hash) == 66
+    assert report.approved is False
+    assert report.status == "not_configured"
+    assert report.verdict_code == 0
+    assert report.score_band_code == 0
+
+
+def test_analyze_endpoint_returns_blockchain_field() -> None:
+    raw = _create_png_bytes()
+    mock_verdict = VisionVerdict(
+        verdict="Likely Real",
+        is_ai=False,
+        confidence=0.85,
+        summary="Real camera capture.",
+        visual_clues=["Natural noise"],
+    )
+    mock_convnext = ConvNeXtReport(
+        status="completed",
+        model_id="models/convnext-custom",
+        ai_probability=0.20,
+        real_probability=0.80,
+        predicted_label="REAL",
+    )
+    with (
+        patch("app.main.analyze_with_convnext", return_value=mock_convnext),
+        patch("app.main.analyze_with_segformer", return_value=SegFormerReport(status="not_configured")),
+        patch("app.main.analyze_image_with_openai", return_value=mock_verdict),
+    ):
+        response = client.post(
+            "/api/analyze",
+            files={"file": ("sample.png", raw, "image/png")},
+        )
+    assert response.status_code == 200
+    data = response.json()
+    assert data["blockchain"] is not None
+    assert data["blockchain"]["image_hash"] == hash_image(raw)
+    assert data["blockchain"]["approved"] is False
+
+
+def test_is_valid_private_key_rejects_placeholders() -> None:
+    assert is_valid_private_key("") is False
+    assert is_valid_private_key("pk -x") is False
+    assert is_valid_private_key("0x" + "ab" * 32) is True
+    assert is_valid_private_key("cd" * 32) is True

@@ -14,12 +14,10 @@ interface ImageUploaderProps {
   selectedFile: File | null;
   previewUrl: string | null;
   tamperMaskUrl?: string | null;
-  showMask?: boolean;
   isLoading: boolean;
   onFileSelected: (file: File) => void;
   onClear: () => void;
   onAnalyze: () => void;
-  onToggleMask?: () => void;
   onValidationError: (message: string) => void;
 }
 
@@ -27,12 +25,10 @@ export function ImageUploader({
   selectedFile,
   previewUrl,
   tamperMaskUrl,
-  showMask = true,
   isLoading,
   onFileSelected,
   onClear,
   onAnalyze,
-  onToggleMask,
   onValidationError,
 }: ImageUploaderProps) {
   const inputRef = useRef<HTMLInputElement | null>(null);
@@ -150,7 +146,7 @@ export function ImageUploader({
                 alt={selectedFile?.name || "Uploaded preview"}
                 className="preview-image"
               />
-              {tamperMaskUrl && showMask && (
+              {tamperMaskUrl && (
                 <img
                   src={tamperMaskUrl}
                   alt="SegFormer AI-edited region overlay"
@@ -165,17 +161,6 @@ export function ImageUploader({
               {selectedFile ? `${(selectedFile.size / 1024).toFixed(1)} KB` : ""}
             </span>
           </div>
-          {tamperMaskUrl && onToggleMask && (
-            <div className="mask-toggle-row">
-              <button
-                type="button"
-                className="btn btn-secondary btn-sm"
-                onClick={onToggleMask}
-              >
-                {showMask ? "Hide SegFormer Edit Mask" : "Show SegFormer Edit Mask"}
-              </button>
-            </div>
-          )}
         </div>
       )}
 

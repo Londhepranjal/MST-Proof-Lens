@@ -18,14 +18,12 @@ export function ProofLensWidget() {
     selectedFile,
     previewUrl,
     result,
-    showMask,
     isLoading,
     error,
     setError,
     handleFileSelected,
     handleClear,
     handleAnalyze,
-    toggleMask,
   } = useDocumentAnalysis();
 
   useEffect(() => {
@@ -142,7 +140,7 @@ export function ProofLensWidget() {
                   {previewUrl && (
                     <div className={styles.previewBox} style={{ maxHeight: "220px" }}>
                       <img src={previewUrl} alt="Selected document" className={styles.previewImg} style={{ maxHeight: "220px" }} />
-                      {showMask && result?.segformer?.tamper_mask_data_url && (
+                      {result?.segformer?.tamper_mask_data_url && (
                         <img
                           src={result.segformer.tamper_mask_data_url}
                           alt="Tamper overlay"
@@ -163,11 +161,7 @@ export function ProofLensWidget() {
                     >
                       {isLoading ? "Analyzing..." : "Analyze Document"}
                     </button>
-                    {result?.segformer?.tamper_mask_data_url && (
-                      <button type="button" className={styles.secondaryBtn} onClick={toggleMask}>
-                        {showMask ? "Hide Mask" : "Show Mask"}
-                      </button>
-                    )}
+
                     <button
                       type="button"
                       className={styles.secondaryBtn}
