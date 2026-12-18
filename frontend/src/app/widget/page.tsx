@@ -18,10 +18,20 @@ function WidgetPageContent() {
     }
   }, []);
 
+  useEffect(() => {
+    if (!isEmbed || !customCss) return;
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = customCss;
+    document.head.appendChild(link);
+    return () => {
+      document.head.removeChild(link);
+    };
+  }, [isEmbed, customCss]);
+
   if (isEmbed) {
     return (
       <>
-        {customCss && <link rel="stylesheet" href={customCss} />}
         <style>{`
           html, body {
             background: transparent !important;
