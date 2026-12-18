@@ -1,17 +1,17 @@
 /* Isolated CSS Module for Proof Lens 3D Paper Verification Widget */
 .widgetRoot {
-  --pl-bg: #f6f5ef;
-  --pl-surface: #ffffff;
-  --pl-surface-elevated: #f0eee6;
-  --pl-border: #e5e2d8;
-  --pl-text: #1c1e1d;
-  --pl-muted: #6b6962;
-  --pl-accent: #1e201f;
-  --pl-accent-strong: #323533;
-  --pl-ai: #a93829;
-  --pl-real: #275438;
-  --pl-uncertain: #926008;
-  --pl-glass: rgba(255, 255, 255, 0.78);
+  --pl-bg: var(--bg, #f6f5ef);
+  --pl-surface: var(--surface, #ffffff);
+  --pl-surface-elevated: var(--surface-elevated, #f0eee6);
+  --pl-border: var(--border, #e5e2d8);
+  --pl-text: var(--text, #1c1e1d);
+  --pl-muted: var(--muted, #6b6962);
+  --pl-accent: var(--accent, #1e201f);
+  --pl-accent-strong: var(--accent-strong, #323533);
+  --pl-ai: var(--ai-color, #a93829);
+  --pl-real: var(--real-color, #275438);
+  --pl-uncertain: var(--uncertain-color, #926008);
+  --pl-glass: var(--surface, rgba(255, 255, 255, 0.78));
   --pl-shadow-sheet:
     0 20px 45px -15px rgba(28, 30, 29, 0.14),
     0 6px 16px -4px rgba(28, 30, 29, 0.08),
