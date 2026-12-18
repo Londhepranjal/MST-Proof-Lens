@@ -53,9 +53,8 @@ function WidgetPageContent() {
         `}</style>
         <main
           style={{
-            display: "flex",
-            alignItems: "flex-start",
-            justifyContent: "center",
+            width: "100%",
+            display: "block",
             padding: 0,
             background: "transparent",
           }}
