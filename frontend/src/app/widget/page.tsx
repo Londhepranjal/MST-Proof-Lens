@@ -7,6 +7,8 @@ import { ProofLensWidget } from "@/components/widget/ProofLensWidget";
 function WidgetPageContent() {
   const searchParams = useSearchParams();
   const isEmbed = searchParams.get("embed") === "1";
+  const customCss = searchParams.get("css");
+  const customTheme = searchParams.get("theme");
   const [origin, setOrigin] = useState("http://localhost:3000");
   const [copied, setCopied] = useState<"iframe" | "script" | null>(null);
 
@@ -19,6 +21,7 @@ function WidgetPageContent() {
   if (isEmbed) {
     return (
       <>
+        {customCss && <link rel="stylesheet" href={customCss} />}
         <style>{`
           html, body {
             background: transparent !important;
@@ -26,6 +29,17 @@ function WidgetPageContent() {
             height: auto !important;
             overflow: hidden !important;
           }
+          ${customTheme === "dark" ? `
+          :root {
+            --bg: #111214;
+            --surface: #181a1d;
+            --surface-elevated: #22252a;
+            --border: #2e3238;
+            --text: #f3f4f6;
+            --muted: #9ca3af;
+            --accent: #f3f4f6;
+            --accent-strong: #ffffff;
+          }` : ""}
         `}</style>
         <main
           style={{

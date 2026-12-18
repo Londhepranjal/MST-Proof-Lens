@@ -14,15 +14,26 @@
 
   if (!container) return;
 
+  var customWidth = (scriptEl && scriptEl.getAttribute("data-width")) || "100%";
+  var customMaxWidth = (scriptEl && scriptEl.getAttribute("data-max-width")) || "960px";
+  var customHeight = scriptEl && scriptEl.getAttribute("data-height");
+  var customRadius = (scriptEl && scriptEl.getAttribute("data-radius")) || "16px";
+  var customCss = scriptEl && scriptEl.getAttribute("data-css");
+  var customTheme = scriptEl && scriptEl.getAttribute("data-theme");
+
+  var params = new URLSearchParams({ embed: "1" });
+  if (customCss) params.set("css", customCss);
+  if (customTheme) params.set("theme", customTheme);
+
   var iframe = document.createElement("iframe");
-  iframe.src = origin + "/widget?embed=1";
+  iframe.src = origin + "/widget?" + params.toString();
   iframe.title = "MST ProofLens Document Verification";
-  iframe.style.width = "100%";
-  iframe.style.maxWidth = "960px";
+  iframe.style.width = customWidth;
+  iframe.style.maxWidth = customMaxWidth;
   iframe.style.margin = "0 auto";
-  iframe.style.height = "420px";
+  iframe.style.height = customHeight || "420px";
   iframe.style.border = "0";
-  iframe.style.borderRadius = "16px";
+  iframe.style.borderRadius = customRadius;
   iframe.style.display = "block";
   iframe.style.background = "transparent";
   iframe.style.overflow = "hidden";
@@ -38,7 +49,7 @@
       return;
     }
 
-    if (event.data.type === "proof-lens:resize" && typeof event.data.height === "number") {
+    if (!customHeight && event.data.type === "proof-lens:resize" && typeof event.data.height === "number") {
       iframe.style.height = Math.max(320, event.data.height + 16) + "px";
     }
 

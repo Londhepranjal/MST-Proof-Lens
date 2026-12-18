@@ -1,0 +1,36 @@
+/*
+ * MST ProofLens — Custom Widget Stylesheet Template
+ * Host this file on your website and pass its URL via data-css="..."
+ * Example:
+ * <script src="https://your-domain.com/embed.js" data-css="https://their-site.com/widget-custom-theme.css" async></script>
+ */
+
+:root {
+  /* Core Palette */
+  --bg: #f6f5ef;
+  --surface: #ffffff;
+  --surface-elevated: #f0eee6;
+  --border: #e5e2d8;
+  --text: #1c1e1d;
+  --muted: #6b6962;
+  --accent: #1e201f;
+  --accent-strong: #323533;
+
+  /* Verdict Colors */
+  --ai-color: #a93829;
+  --real-color: #275438;
+  --uncertain-color: #926008;
+}
+
+/* Typography */
+html,
+body {
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+}
+
+/* Optional: Customize card corners or shadows */
+.result-card,
+.uploader-card,
+.panel-card {
+  border-radius: 12px !important;
+}
